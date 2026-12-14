@@ -91,3 +91,12 @@ html, body { margin: 0; background: #000; }
 .decide-com { position: absolute; top: 1290px; width: 100%; text-align: center; font-family: Oswald; font-weight: 700; font-size: 120px; color: #e0312b; -webkit-text-stroke: 8px #000; paint-order: stroke fill; }
 .decide-com .emo { font-family: "Noto Color Emoji"; -webkit-text-stroke: 0; }
 .decide-pie { position: absolute; top: 1660px; width: 100%; text-align: center; font-family: Oswald; font-weight: 600; font-size: 64px; letter-spacing: 3px; color: #c9ccd2; }
+
+/* Estilo cálido (desde diciembre de 2026): subtítulos en frases, como el video de referencia.
+   Se activa con <body class="calido">. */
+body.calido #sub {
+  top: 1500px; left: 70px; right: 70px;
+  font-family: Inter, sans-serif; font-weight: 700; font-style: italic; font-size: 60px; line-height: 1.2; letter-spacing: 0;
+  color: #fffaf0; -webkit-text-stroke: 0; text-shadow: 0 3px 0 #1b1420, 0 0 18px rgba(0,0,0,.85), 0 0 4px #000;
+}
+body.calido #sub .hot { color: #ffcf5a; }

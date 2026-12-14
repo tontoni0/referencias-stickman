@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>El salto · personajes</title>
+<link rel="stylesheet" href="../lib/estilo.css">
+<style>
+  .et { position: absolute; font: 800 44px Inter, sans-serif; color: #fff3e0; text-align: center; width: 360px; text-shadow: 0 3px 10px #000, 0 0 3px #000; }
+  .fn { position: absolute; font: 600 24px Inter, sans-serif; color: #ffd9b8; text-align: center; width: 360px; text-shadow: 0 2px 6px #000; }
+  .tit { position: absolute; top: 40px; width: 100%; text-align: center; font-family: Oswald; font-weight: 700; font-size: 120px; letter-spacing: 4px; color: #fff; text-shadow: 0 6px 0 #c8282e, 0 10px 30px #000; }
+  .sub { position: absolute; top: 200px; width: 100%; text-align: center; font: 600 32px Inter, sans-serif; color: #fff0dc; text-shadow: 0 2px 8px #000; }
+</style>
+</head>
+<body>
+<!-- Hoja oficial de personajes de "El salto". Se dibuja con video/lib/calido.js y video/lib/salto.js.
+     node render.js personajes/hoja_el_salto.html salida/hoja_salto --cuadros 0
+     y copia salida/hoja_salto/t0.00.png a referencias/personajes/hoja_el_salto.png -->
+<div id="stage"></div>
+<script src="../lib/dibujo.js"></script>
+<script src="../lib/calido.js"></script>
+<script src="../lib/salto.js"></script>
+<script>
+  document.body.insertAdjacentHTML('afterbegin', defsSVG);
+  const r = 56;
+  const celdas = [
+    [180, 830, 'Tú · 16', 'base · 1.93 m', SALTO.tu(180, 830, r, { juega: true, balon: 'der', brazoD: 'explica', cara: 'serio', mira: 0.3 })],
+    [540, 830, 'Leo', 'tu mejor amigo', SALTO.leo(540, 830, r, { objeto: 'celular', brazoD: 'pecho', cara: 'feliz' })],
+    [900, 830, 'Roberto', 'tu entrenador', SALTO.roberto(900, 830, r, { brazoI: 'cadera', brazoD: 'cadera', cara: 'serio', mira: -0.4 })],
+    [180, 1340, 'Mauti', 'el rival', SALTO.mauti(180, 1340, r, { balon: [180 + r * 1.15, 1340 - r * 3.3], brazoD: [[0.75, 0.6], [0.55, 1.2]], mira: 0.6 })],
+    [540, 1340, 'Mamá', 'enfermera, turno de noche', SALTO.mama(540, 1340, r, { cara: 'cansado', brazoI: 'pecho' })],
+    [900, 1340, 'Tú · casa', 'sudadera y paliacate', SALTO.tu(900, 1340, r, { cara: 'normal', mira: -0.3 })],
+    [330, 1790, 'Coach Harper', 'college · Texas', SALTO.harper(330, 1790, r, { cara: 'habla', brazoD: 'explica' })],
+    [750, 1790, 'Andrés Ferrer', 'scout · Euroliga', SALTO.ferrer(750, 1790, r, { cara: 'serio', brazoI: 'pecho', mira: -0.5 })],
+  ];
+  document.getElementById('stage').innerHTML = `<svg class="lienzo" width="1080" height="1920" viewBox="0 0 1080 1920">
+      ${cancha({ cielo: 'atardecer' })}
+      ${celdas.map(c => sombraPiso(c[0], c[1] + 4, 120)).join('')}
+      ${celdas.map(c => c[4]).join('')}
+      ${luzCancha('atardecer')}
+    </svg>
+    <div class="tit">EL SALTO</div>
+    <div class="sub">Personajes · video/lib/salto.js</div>
+    ${celdas.map(([x, y, et, fn]) => `<div class="et" style="left:${x - 180}px;top:${y + 6}px">${et}</div><div class="fn" style="left:${x - 180}px;top:${y + 58}px">${fn}</div>`).join('')}`;
+  function render() {}
+</script>
+</body>
+</html>

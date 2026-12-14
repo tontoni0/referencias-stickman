@@ -2,6 +2,10 @@
 
 Esta guía aplica a todas las series del canal. Si la sigues en cada video, la gente reconoce tu contenido antes de leer el título.
 
+## Estilo cálido (desde diciembre de 2026)
+
+Las historias nuevas, empezando por "El salto", usan el estilo del video `referencias/videos/estilo_calido_referencia.mp4`: personajes de colores planos con contorno grueso, cabeza grande con piel y ojos grandes con párpado, brazos y piernas de tubo con manos redondas, y cuartos en perspectiva iluminados por lámparas cálidas, con sombras moradas. Los subtítulos son frases cortas en minúsculas y cursiva, como en ese video. Todo se dibuja con código en `video/lib/calido.js`. El paliacate rojo se queda. Lo de abajo es el estilo de "La alerta".
+
 ## Personaje
 
 Stickman blanco de cabeza redonda, ojos de punto negro y cuerpo de líneas. Siempre lleva un paliacate rojo al cuello. El paliacate es la marca del canal: no lo quites en ninguna serie.

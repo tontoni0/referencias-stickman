@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Hoja de personajes · estilo cálido</title>
+<link rel="stylesheet" href="../lib/estilo.css">
+<style>
+  .et { position: absolute; font: 700 46px Inter, sans-serif; color: #fff3e0; text-align: center; width: 360px; text-shadow: 0 3px 10px #000; }
+  .fn { position: absolute; font: 500 22px Inter, sans-serif; color: #d9b8a8; text-align: center; width: 360px; }
+  .tit { position: absolute; top: 46px; width: 100%; text-align: center; font: 800 76px Inter, sans-serif; color: #fff; text-shadow: 0 4px 16px #000; }
+  .sub { position: absolute; top: 140px; width: 100%; text-align: center; font: 500 30px Inter, sans-serif; color: #e8cbb8; }
+</style>
+</head>
+<body>
+<!-- Hoja de referencia del estilo cálido: se dibuja con video/lib/calido.js.
+     node render.js personajes/hoja_calida.html salida/hoja_calida --cuadros 0 -->
+<div id="stage"></div>
+<script src="../lib/dibujo.js"></script>
+<script src="../lib/calido.js"></script>
+<script>
+  document.body.insertAdjacentHTML('afterbegin', defsSVG);
+  const r = 62;
+  const fila = y => sombraPiso(180, y, 110) + sombraPiso(540, y, 110) + sombraPiso(900, y, 110);
+  const celdas = [
+    [180, 700, 'Tú', "PERSONAS.tu()", PERSONAS.tu(180, 700, r, { cara: 'alerta', brazoD: 'explica' })],
+    [540, 700, 'Chispa', 'chispaC()', `<g transform="translate(560 700) scale(.62)">${chispaC({ cola: 20 })}</g>`],
+    [900, 700, 'Chispa gruñe', 'chispaC({gruñe:1})', `<g transform="translate(920 700) scale(.62)">${chispaC({ gruñe: 1, cola: -30 })}</g>`],
+    [180, 1260, 'Rosa · 402', 'PERSONAS.rosa()', PERSONAS.rosa(180, 1260, r, { cara: 'triste', brazoI: 'pecho' })],
+    [540, 1260, 'Memo · 101', 'PERSONAS.memo()', PERSONAS.memo(540, 1260, r, { cara: 'serio', mira: -0.6 })],
+    [900, 1260, 'Evelin · T2', 'PERSONAS.evelin()', PERSONAS.evelin(900, 1260, r, { cara: 'normal', brazoD: 'cadera' })],
+    [180, 1820, 'Infectado', 'PERSONAS.infectado()', PERSONAS.infectado(180, 1820, r, { brazoI: 'señala', brazoD: 'señala' })],
+    [540, 1820, 'Vecino', 'PERSONAS.vecino()', PERSONAS.vecino(540, 1820, r, { cara: 'miedo', objeto: 'celular', brazoD: 'pecho' })],
+    [900, 1820, 'Tú · triste', "cara:'triste'", PERSONAS.tu(900, 1820, r, { cara: 'triste', brazoI: 'ojo', lagrimas: true })],
+  ];
+  const cuarto = caja({ vp: [540, 900], fondo: [60, 260, 1020, 1500] });
+  document.getElementById('stage').innerHTML = `<svg class="lienzo" width="1080" height="1920" viewBox="0 0 1080 1920">
+      ${cuarto.svg}
+      ${lampara(980, 1500, 700)}
+      ${fila(700) + fila(1260) + fila(1820)}
+      ${celdas.map(c => c[4]).join('')}
+      ${luces([{ x: 980, y: 850, r: 700, fuerza: .7 }, { x: 100, y: 300, r: 500, color: '#ff4a6a', fuerza: .35 }], { sombra: .6 })}
+    </svg>
+    <div class="tit">La alerta · estilo cálido</div>
+    <div class="sub">Dibujados con video/lib/calido.js</div>
+    ${celdas.map(([x, y, et, fn]) => `<div class="et" style="left:${x - 180}px;top:${y + 2}px">${et}</div><div class="fn" style="left:${x - 180}px;top:${y + 56}px">${fn}</div>`).join('')}`;
+  function render() {}
+</script>
+</body>
+</html>

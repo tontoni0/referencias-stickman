@@ -1,6 +1,17 @@
 # Estado del proyecto
 
-Última actualización: 3 de noviembre de 2026 (temporada 2, parte 1).
+Última actualización: 14 de diciembre de 2026 (estilo cálido e historia nueva "El salto").
+
+## Historia actual: "El salto"
+
+Diseñada en `guiones/el-salto.md` (3 temporadas: 8, 10 y 8 partes). Ningún episodio producido todavía. Estilo cálido listo en `video/lib/calido.js` y `video/lib/salto.js`, con hoja de personajes en `referencias/personajes/hoja_el_salto.png`.
+
+Para producir la parte 1 falta que el usuario decida:
+1. La voz de ElevenLabs (chavo joven, acento mexicano, narración deportiva). La de "La alerta" es de terror.
+2. El título ("El salto" es la propuesta).
+3. Si la parte 1 abre con el tiro congelado y "8 SEGUNDOS ANTES".
+
+Falta dibujar: la cocina de tu casa, el cuarto de Leo, el aeropuerto, la tribuna con gente, los tiros y botes del balón animados, y las tarjetas de marcador y de decisión en el estilo nuevo.
 Rama de trabajo: `claude/guiones-stickman`. Se abrió un PR hacia `main` con todo el trabajo; si ya se fusionó, todo está en `main`.
 
 ## Episodios terminados
@@ -87,6 +98,11 @@ Cada carpeta tiene `FICHA.md` con el código, la voz, los recursos y los comando
 | 06/11 | En la parte 6 ganó 🔐: encierras a Memo, pero sale con su tarjeta y aparece detrás del tinaco de la azotea con un radio de la Coordinación. Solo tú lo ves. Evelin cuenta la primera noche desde su lado en la parte 8 y no en la 7 | Votación en TikTok. La parte 7 ya tenía mucho (Evelin, la mordida, los audífonos, el radio) |
 | 06/11 | Regla 5 en video: "A los mordidos los jala el ruido. Sin ruido, se calman." Desde la parte 7 Chispa trae los audífonos de Evelin | Es la regla 6 del guion de la temporada 2 contada con la hoja de cuaderno de las reglas 1 a 4 |
 | 04/11 | Memo ya no solo se roba la consola: se lleva a Evelin para entregarla a la Coordinación a cambio de que lo curen. Rosa y Evelin se reencuentran hasta el final de la parte 10 | Responde a la pregunta del usuario ("¿Memo se va a llevar a Evelin?"); sube lo que está en juego en la parte 8 (Chispa o Evelin) |
+| 14/12 | Cambiar al estilo cálido del video `referencias/videos/estilo_calido_referencia.mp4` para las historias nuevas. "La alerta" no se vuelve a dibujar | Pedido del usuario |
+| 14/12 | Historia nueva, "El salto": básquetbol, un chavo de 16 de Monterrey con dos ofertas (college D2 en Texas o Euroliga en España) y el camino hasta el draft de la NBA. Leo es el mejor amigo, Roberto el entrenador y Mauti el rival | Pedido del usuario; le dio libertad para crear la historia |
+| 14/12 | La gran decisión (Texas o España) se vota al final de la parte 4 y cambia toda la temporada 2. Las demás decisiones solo cambian cómo empieza la parte siguiente. Las dos rutas terminan en la noche del draft | Mantiene una decisión en cada parte sin tener que escribir historias infinitas |
+| 14/12 | En "El salto" el narrador puede usar palabras con género masculino | El usuario definió al personaje como "un chavo"; en "La alerta" el narrador era sin género |
+| 14/12 | El paliacate rojo se queda: en la frente cuando juegas, al cuello cuando no. Era de tu abuelo | Es la marca del canal (`guiones/guia-de-estilo.md`) |
 
 ## Errores conocidos y limitaciones
 
@@ -121,6 +137,10 @@ Cada carpeta tiene `FICHA.md` con el código, la voz, los recursos y los comando
 | Resultados intermedios (`video/salida/`) | No se suben a propósito | Se regeneran con `./hacer_parteN.sh` |
 
 ## Próximos pasos
+
+**"El salto"**: elegir voz, título y gancho; producir la parte 1 con `guiones/el-salto.md`; dibujar los lugares que faltan.
+
+**"La alerta"** (terminada):
 
 1. Fusionar el PR a `main` para que una sesión nueva lo vea todo en la rama principal.
 2. Que el usuario revise el audio de las partes 1 a 10, sobre todo los aullidos de la parte 5, los golpes de la parte 6, los pitidos en clave de la temporada 2, parte 1, y la voz de radio de la temporada 2, parte 7.
@@ -160,3 +180,4 @@ Cada carpeta tiene `FICHA.md` con el código, la voz, los recursos y los comando
 | 04/11 | En la parte 2 ganó 🔒 (cerca de 80 %). Temporada 2, parte 3 terminada ("La tienda"): 15 escenas, el celular de Memo, la alerta que se corta a los 60 segundos, decisión 🏃 / ⏳ |
 | 02/11 | Parte 7 terminada ("Las huellas", interactiva, ganó 🔦): 19 escenas, termina con la decisión 🐕 / 🔑. Nuevo en `lib/`: `une_tomas.py`; el degradado `#haz` pasa a `defsSVG` |
 | 02/11 | Parte 6 terminada ("La bodega", interactiva): 17 escenas. Nuevas piezas en `lib/`: `sinCinta` en `caraChispa()`, clases de la tarjeta de decisión; `linea_de_tiempo.py` ignora etiquetas como `[whispering]`. Partes 3 a 5 dan la misma línea de tiempo después del cambio |
+| 14/12 | Estilo cálido (`video/lib/calido.js`), personajes y cancha de "El salto" (`video/lib/salto.js`), hojas de personajes nuevas, video de referencia del estilo y guion de "El salto" (`guiones/el-salto.md`) |

@@ -9,6 +9,8 @@ cortes.json trae:
   rojas               palabras que van en rojo en los subtítulos
   reemplazos          [[palabras, texto], ...] p. ej. ["tres catorce", "3:14"]
   sin_subs            [[desde, hasta], ...] con "marca:x", "escena:x" o "fin"
+  subtitulos          opcional. {"mayusculas": false, "max_palabras": 6, "max_letras": 34} para el estilo cálido
+                      (frases en minúsculas, como en el video de referencia). Sin esto: 1 a 3 palabras en mayúsculas.
 """
 import json
 import re
@@ -72,10 +74,17 @@ def main(config, entrada, salida):
     marcas = {k: round(busca(v), 3) for k, v in cfg["marcas"].items()}
     duracion = round(toks[-1]["end"] + cola, 3)
 
+    st = cfg.get("subtitulos", {})
+    mayus = st.get("mayusculas", True)
+    max_pal, max_let = st.get("max_palabras", 3), st.get("max_letras", 14)
     grupos, actual = [], []
     for t in toks:
+        # en el estilo cálido una pausa de la voz también corta la frase
+        if actual and not mayus and t["start"] - actual[-1]["end"] > 0.4:
+            grupos.append(actual)
+            actual = []
         actual.append(t)
-        if re.search(r"[.,:;?!…]$", t["text"]) or len(actual) == 3 or sum(len(x["text"]) for x in actual) > 14:
+        if re.search(r"[.,:;?!…]$", t["text"]) or len(actual) == max_pal or sum(len(x["text"]) for x in actual) > max_let:
             grupos.append(actual)
             actual = []
     if actual:
@@ -87,7 +96,8 @@ def main(config, entrada, salida):
         sig = grupos[g_i + 1][0]["start"] if g_i + 1 < len(grupos) else g[-1]["end"] + 0.4
         html = []
         for t in g:
-            texto = re.sub(r"[,;:]$", "", t["text"]).upper()
+            texto = re.sub(r"[,;:]$", "", t["text"])
+            texto = texto.upper() if mayus else texto
             html.append(f'<span class="hot">{texto}</span>' if limpia(t["text"]) in rojas else texto)
         subs.append({"s": round(g[0]["start"], 3), "e": round(min(sig, g[-1]["end"] + 0.35), 3), "html": " ".join(html)})
 

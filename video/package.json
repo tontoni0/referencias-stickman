@@ -6,7 +6,9 @@
     "parte1": "./hacer_parte1.sh",
     "parte2": "./hacer_parte2.sh",
     "parte3": "./hacer_parte3.sh",
-    "hoja-personajes": "node render.js personajes/hoja.html salida/hoja --cuadros 0 && cp salida/hoja/t0.00.png ../referencias/personajes/hoja_personajes.png"
+    "hoja-personajes": "node render.js personajes/hoja.html salida/hoja --cuadros 0 && cp salida/hoja/t0.00.png ../referencias/personajes/hoja_personajes.png",
+    "hoja-el-salto": "node render.js personajes/hoja_el_salto.html salida/hoja_salto --cuadros 0 && cp salida/hoja_salto/t0.00.png ../referencias/personajes/hoja_el_salto.png",
+    "hoja-estilo-calido": "node render.js personajes/hoja_calida.html salida/hoja_calida --cuadros 0 && cp salida/hoja_calida/t0.00.png ../referencias/personajes/hoja_estilo_calido.png"
   },
   "dependencies": {
     "playwright": "1.63.0"

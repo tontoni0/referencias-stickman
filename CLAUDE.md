@@ -1,8 +1,14 @@
-# CLAUDE.md · Serie stickman "La alerta"
+# CLAUDE.md · Canal de historias en segunda persona ("La alerta" y "El salto")
 
 Lee este archivo y `ESTADO_PROYECTO.md` antes de hacer cualquier cosa. Juntos explican todo el proyecto.
 
-## De qué trata
+## Historia actual: "El salto" (desde el 14 de diciembre de 2026)
+
+Historia nueva de básquetbol, pedida por el usuario al terminar "La alerta". "Tú" eres un chavo de 16 años de la colonia Independencia, en Monterrey, que juega básquetbol mejor que nadie. Dos scouts lo ven jugar y le ofrecen una beca en un college de División 2 en Texas y un contrato con un club de la Euroliga en España. La historia sigue su camino hasta la noche del draft de la NBA, con una decisión para los comentarios al final de cada parte. Personajes que pidió el usuario: **Leo** (tu mejor amigo), **Roberto** (tu entrenador personal) y **Mauti** (se usó como el rival). Todo el diseño está en `guiones/el-salto.md`: personajes, secretos, cómo termina, las 3 temporadas, las dos rutas de la gran decisión (fin de la parte 4) y el guion de la parte 1.
+
+Se dibuja en el **estilo cálido** (ver "Estilo visual"). Todavía no hay ningún episodio producido. Antes de producir la parte 1 faltan tres cosas del usuario: la voz de ElevenLabs, el título de la serie ("El salto" es la propuesta) y si abre con gancho.
+
+## De qué trata "La alerta" (terminada)
 
 Serie de videos cortos verticales en español para TikTok, Reels y Shorts. Historia de zombies en una unidad habitacional de la Ciudad de México, narrada en segunda persona ("tú"). A las 3:14 a. m. suena la alerta sísmica pero no tiembla; los vecinos bajan al patio como en los simulacros y los infectados, que cazan por el sonido, llegan corriendo.
 
@@ -55,6 +61,8 @@ video/                     código para generar los episodios
 
 | Archivo | Qué hace |
 |---|---|
+| `calido.js` | Estilo cálido: `persona(x, y, r, o)` y `PERSONAS` (los de "La alerta" redibujados), `chispaC()`, `cabezaC()`, `ojo()`, `CARAS`, `BRAZOS`, `tubo()`, `balon()`, `jerseyC()`, `caja()` (cuarto en perspectiva), muebles, `luces()`, `sombraPiso()`, `parpadea()`. |
+| `salto.js` | "El salto": `SALTO.tu/leo/roberto/mauti/mama/harper/ferrer(x, y, r, o)` (`juega: true` pone jersey, short y paliacate en la frente), `JERSEY`, `cancha({cielo})` y `luzCancha()`. Se carga después de `calido.js`. |
 | `dibujo.js` | `stick()`, `paliacate()`, `perro('gruñe' \| 'parada' \| 'contenta' \| 'echada', cola)` (`'contenta'`: cola arriba; `cola` en grados para moverla), `perroSentada(aulla)`, `caraChispa()` (primer plano: gruñe, ladra, lame, aúlla; `sinCinta` dibuja la placa como antes del día 1), `paloma()`, `rosa()`, `memo()`, `infectado()`, `infectadoCorriendo()`, `infectadoLado()` (corre de lado), `infectadoQuieto()` (parado, brazos arriba o abajo), `vecino()`, `evelin()` (temporada 2; `audifonos: 'cuello' | 'puestos' | 'no'`, `nina: true` para Evelin de niña), degradados (`#haz` para el haz de una lámpara) y filtros (`#ink`, `#tiembla`, `#blur10`, `#contorno` para que las figuras se vean de noche). |
 | `motor.js` | `montar()` y `render(t)`: muestra la escena, mueve la cámara (`de`/`a` o `claves`), subtítulos, fundido y trazo que "hierve". |
 | `escena_base.js` | `M` (marcas), `INI`, `FIN()`, `lienzo()`, `viñeta`, `poste()` de la alerta, `escribe()` (texto que se escribe solo), `subrayado()`, `trazo()`, `hoja()` (cuaderno), `iconos` del inventario, `TINTA`, `chatPrivado()` y `animaMensajes()`. |
@@ -67,6 +75,21 @@ video/                     código para generar los episodios
 | `une_tomas.py` | Une una toma hasta un corte con otra toma y junta sus tiempos por palabra. Sirve para cambiar solo el final de una voz sin volver a generarla toda (parte 7). |
 
 ## Estilo visual
+
+### Estilo cálido (desde diciembre de 2026, para todas las historias nuevas)
+
+El usuario pidió cambiar al estilo del video `referencias/videos/estilo_calido_referencia.mp4`. "La alerta" se queda como está, con el estilo de tinta de abajo.
+
+1. Personajes de colores planos con contorno grueso morado casi negro (`LINEA = '#1b1420'`): cabeza grande con piel, orejas, ojos grandes con párpado y pestaña, cejas gruesas, nariz de una línea, rubor. Cuello delgado, torso de hombros redondos, brazos y piernas "de tubo" con manos redondas.
+2. Expresiones con `cara`: `normal`, `serio`, `cansado`, `triste`, `miedo`, `alerta`, `enojado`, `feliz`, `habla`. Mirada con `mira` y `miraY`. Parpadeo con `parpadeo: parpadea(t, semilla)`.
+3. Brazos con nombre (`BRAZOS`): `abajo`, `cadera`, `señala`, `explica`, `ojo` (se talla el ojo o llora, como en la referencia), `pecho`, `alto`, `cubre`, o puntos propios en unidades de r.
+4. Cuartos en perspectiva de un punto (`caja()`): pared del fondo, paredes laterales, techo y piso de duela que se va al punto de fuga. Muebles: `ventana`, `cortina`, `lampara`, `reloj`, `sillon`, `puerta`, `cuadro`, `cama`, `cobija`, `buro`.
+5. Luz: `luces([{x, y, r, color, fuerza}])` va encima de todo. Los resplandores se suman (`screen`) y la viñeta morada multiplica. Las lámparas pintan de naranja y amarillo; las sombras son moradas, nunca negras.
+6. Subtítulos con `<body class="calido">`: frases cortas en minúsculas, Inter cursiva 700 de 60 px, blancos con sombra, sin palabra roja. En `cortes.json` va `"subtitulos": {"mayusculas": false, "max_palabras": 6, "max_letras": 30}`; con eso `linea_de_tiempo.py` también corta las frases en las pausas de la voz. Sin esa clave, todo sale igual que en "La alerta".
+7. Los personajes se redibujan en cada cuadro: en el html de la escena va un `<g id="...">` vacío y `update()` le pone `innerHTML` con el gesto del momento.
+8. Archivos: `video/lib/calido.js` (todo lo de arriba), `video/lib/salto.js` (personajes y cancha de "El salto"). Hojas: `referencias/personajes/hoja_el_salto.png` (`video/personajes/hoja_el_salto.html`) y `referencias/personajes/hoja_estilo_calido.png` (personajes de "La alerta" redibujados, `video/personajes/hoja_calida.html`).
+
+### Estilo de tinta ("La alerta")
 
 1. Lienzo vertical 1080x1920, 30 cuadros por segundo.
 2. Trazo de tinta negra (`#111`) con el filtro `#ink`, que se mueve 8 veces por segundo para que parezca animado a mano.
@@ -197,4 +220,4 @@ npm run hoja-personajes           # vuelve a dibujar referencias/personajes/hoja
 
 ## Cómo trabaja el usuario
 
-Habla español de México. Prefiere respuestas directas en español. Revisa los videos en su celular. Quiere emoción y adrenalina en cada parte, y Chispa es el personaje más querido: ponerla en peligro engancha, pero no la mates. Le gustan los episodios que terminan con una pregunta para los comentarios. Memo es el malo de la historia. Quiere una decisión para los comentarios al final de cada parte, aunque todas las opciones lleven al mismo final. Quiso que "La alerta" terminara en la temporada 2 (10 partes, final cerrado; ya terminó) para empezar una historia nueva y no repetirse. Aprobó gastar créditos de ElevenLabs para voz y transcripción (unos 2,000 créditos por parte) y prefiere no gastar créditos de Canva.
+Habla español de México. Prefiere respuestas directas en español. Revisa los videos en su celular. Quiere emoción y adrenalina en cada parte, y Chispa es el personaje más querido: ponerla en peligro engancha, pero no la mates. Le gustan los episodios que terminan con una pregunta para los comentarios. Memo es el malo de la historia. Quiere una decisión para los comentarios al final de cada parte, aunque todas las opciones lleven al mismo final. El 14 de diciembre de 2026 pidió cambiar al estilo cálido (`referencias/videos/estilo_calido_referencia.mp4`) y empezar "El salto", una historia de básquetbol; le dio libertad para crearla con Leo, Roberto y Mauti. Quiso que "La alerta" terminara en la temporada 2 (10 partes, final cerrado; ya terminó) para empezar una historia nueva y no repetirse. Aprobó gastar créditos de ElevenLabs para voz y transcripción (unos 2,000 créditos por parte) y prefiere no gastar créditos de Canva.
