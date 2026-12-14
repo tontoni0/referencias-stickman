@@ -6,12 +6,13 @@
 
 Diseñada en `guiones/el-salto.md` (3 temporadas: 8, 10 y 8 partes). Ningún episodio producido todavía. Estilo cálido listo en `video/lib/calido.js` y `video/lib/salto.js`, con hoja de personajes en `referencias/personajes/hoja_el_salto.png`.
 
-Para producir la parte 1 falta que el usuario decida:
-1. La voz de ElevenLabs (chavo joven, acento mexicano, narración deportiva). La de "La alerta" es de terror.
-2. El título ("El salto" es la propuesta).
-3. Si la parte 1 abre con el tiro congelado y "8 SEGUNDOS ANTES".
+| Parte | Título | Duración | Escenas | Video | Créditos ElevenLabs |
+|---|---|---|---|---|---|
+| 1 | Dos ofertas (decisión: 🏀 Leo / 🧢 Roberto) | 74.8 s | 12 | `episodios/el-salto-parte-01-dos-ofertas/el_salto_parte1.mp4` | ~1,000 (más ~450 de las pruebas de voz) |
 
-Falta dibujar: la cocina de tu casa, el cuarto de Leo, el aeropuerto, la tribuna con gente, los tiros y botes del balón animados, y las tarjetas de marcador y de decisión en el estilo nuevo.
+Decidido el 14/12: título "El salto", voz Pablo (`qKiF0EEU7wtRm1G2mLMh`), la parte 1 con gancho. ElevenLabs conectado por API (secreto de red del entorno).
+
+Falta dibujar para las siguientes partes: el cuarto de Leo, el aeropuerto, la residencia o el gimnasio de cada ruta.
 Rama de trabajo: `claude/guiones-stickman`. Se abrió un PR hacia `main` con todo el trabajo; si ya se fusionó, todo está en `main`.
 
 ## Episodios terminados
@@ -103,6 +104,8 @@ Cada carpeta tiene `FICHA.md` con el código, la voz, los recursos y los comando
 | 14/12 | La gran decisión (Texas o España) se vota al final de la parte 4 y cambia toda la temporada 2. Las demás decisiones solo cambian cómo empieza la parte siguiente. Las dos rutas terminan en la noche del draft | Mantiene una decisión en cada parte sin tener que escribir historias infinitas |
 | 14/12 | En "El salto" el narrador puede usar palabras con género masculino | El usuario definió al personaje como "un chavo"; en "La alerta" el narrador era sin género |
 | 14/12 | El paliacate rojo se queda: en la frente cuando juegas, al cuello cuando no. Era de tu abuelo | Es la marca del canal (`guiones/guia-de-estilo.md`) |
+| 14/12 | "El salto": voz Pablo - Energetic Mexican Spanish, título "El salto", parte 1 con gancho (tiro congelado, tarjetas de los scouts encima y rebobinado "8 SEGUNDOS ANTES") | El usuario eligió entre 4 voces mexicanas jóvenes con la misma frase |
+| 14/12 | La voz se genera por la API de ElevenLabs con tiempos por letra (`with-timestamps`): no hace falta transcribir | La clave se guardó como secreto de red del entorno |
 
 ## Errores conocidos y limitaciones
 
@@ -138,7 +141,7 @@ Cada carpeta tiene `FICHA.md` con el código, la voz, los recursos y los comando
 
 ## Próximos pasos
 
-**"El salto"**: elegir voz, título y gancho; producir la parte 1 con `guiones/el-salto.md`; dibujar los lugares que faltan.
+**"El salto"**: que el usuario revise el video y el audio de la parte 1 y la publique; leer el voto (🏀 Leo / 🧢 Roberto) y hacer la parte 2.
 
 **"La alerta"** (terminada):
 
@@ -181,3 +184,4 @@ Cada carpeta tiene `FICHA.md` con el código, la voz, los recursos y los comando
 | 02/11 | Parte 7 terminada ("Las huellas", interactiva, ganó 🔦): 19 escenas, termina con la decisión 🐕 / 🔑. Nuevo en `lib/`: `une_tomas.py`; el degradado `#haz` pasa a `defsSVG` |
 | 02/11 | Parte 6 terminada ("La bodega", interactiva): 17 escenas. Nuevas piezas en `lib/`: `sinCinta` en `caraChispa()`, clases de la tarjeta de decisión; `linea_de_tiempo.py` ignora etiquetas como `[whispering]`. Partes 3 a 5 dan la misma línea de tiempo después del cambio |
 | 14/12 | Estilo cálido (`video/lib/calido.js`), personajes y cancha de "El salto" (`video/lib/salto.js`), hojas de personajes nuevas, video de referencia del estilo y guion de "El salto" (`guiones/el-salto.md`) |
+| 14/12 | "El salto", parte 1 (Dos ofertas) terminada: voz de Pablo, 12 escenas, público, tiro animado, tarjetas de los scouts, cocina |

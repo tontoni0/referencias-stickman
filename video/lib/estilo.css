@@ -100,3 +100,23 @@ body.calido #sub {
   color: #fffaf0; -webkit-text-stroke: 0; text-shadow: 0 3px 0 #1b1420, 0 0 18px rgba(0,0,0,.85), 0 0 4px #000;
 }
 body.calido #sub .hot { color: #ffcf5a; }
+
+/* "El salto": tarjetas de los scouts, marcador y rebobinado */
+.tarjeta-scout { position: absolute; width: 760px; left: 160px; padding: 34px 40px; box-sizing: border-box; border-radius: 22px; border: 7px solid #1b1420;
+  font-family: Inter, sans-serif; color: #1b1420; box-shadow: 0 18px 40px rgba(0,0,0,.55); transform-origin: 50% 50%; opacity: 0; }
+.tarjeta-scout .band { font-family: "Noto Color Emoji"; font-size: 64px; float: right; }
+.tarjeta-scout .org { font-family: Oswald; font-weight: 700; font-size: 66px; line-height: 1.05; letter-spacing: 1px; }
+.tarjeta-scout .liga { font-weight: 800; font-size: 34px; letter-spacing: 3px; margin-top: 10px; }
+.tarjeta-scout .nom { font-weight: 600; font-style: italic; font-size: 38px; margin-top: 20px; }
+.tarjeta-scout.usa { background: #f2efe8; border-top: 22px solid #1f3a6a; }
+.tarjeta-scout.esp { background: #1b1a20; color: #f2efe8; border-top: 22px solid #8a1f2a; }
+.marcador { position: absolute; left: 90px; right: 90px; top: 520px; text-align: center; font-family: Oswald; font-weight: 700; color: #fff;
+  -webkit-text-stroke: 8px #1b1420; paint-order: stroke fill; }
+.marcador .reloj { font-size: 330px; line-height: 1; color: #ffcf5a; }
+.marcador .equipos { display: flex; justify-content: space-between; align-items: center; font-size: 74px; margin-top: 30px; }
+.marcador .pts { font-size: 150px; }
+.marcador .pts.rojo { color: #ff5a4a; }
+.titulo-serie { position: absolute; top: 90px; left: 0; width: 100%; text-align: center; font-family: Oswald; font-weight: 700; font-size: 150px; letter-spacing: 6px;
+  color: #fff; text-shadow: 0 8px 0 #c8282e, 0 14px 40px rgba(0,0,0,.8); }
+.titulo-serie small { display: block; font-size: 58px; letter-spacing: 12px; text-shadow: 0 4px 16px rgba(0,0,0,.9); }
+.lineas-vhs { position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(255,255,255,.08) 0 3px, transparent 3px 7px); mix-blend-mode: screen; }

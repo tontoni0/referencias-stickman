@@ -115,3 +115,91 @@ function cancha(o = {}) {
 const luzCancha = (cielo = 'atardecer') => cielo === 'noche'
   ? luces([{ x: 140, y: 330, r: 700, color: '#ffe8a8', fuerza: 0.7 }, { x: 940, y: 330, r: 700, color: '#ffe8a8', fuerza: 0.7 }], { sombra: 0.95, cy: 0.55 })
   : luces([{ x: 760, y: 940, r: 950, color: '#ffb347', fuerza: 0.75 }, { x: 100, y: 300, r: 600, color: '#ff4a8a', fuerza: 0.3 }], { sombra: 0.85, cy: 0.6 });
+
+// ---------------- Público ----------------
+const ROPAS = ['#c8282e', '#2f6fd6', '#d9a23a', '#3f8f6f', '#8a4ac9', '#e07a9a', '#f2efe8', '#2a2a33', '#6b8fc4', '#c9622e'];
+const PIELES = [['#e2ad85', '#c08a62'], ['#c48460', '#a2643f'], ['#a86a46', '#87512f'], ['#d9a07a', '#b77e58'], ['#7a4a30', '#5e3822']];
+const PELOS = ['#17120f', '#3a2418', '#2a1a12', '#5a3a22', '#9a9a9e'];
+const PEINADOS = ['corto', 'rizos', 'fade', 'coleta', 'calvo', 'gorra'];
+// Gente parada en fila. o: { n, x0, x1, y, r, semilla, salta (0-1, t), brazos: 'abajo' | 'alto' | 'mezcla', huecos: [[xa, xb]] }
+function gente(o) {
+  const r = rng(o.semilla || 3), lista = [];
+  for (let i = 0; i < o.n; i++) {
+    const x = lerp(o.x0, o.x1, (i + 0.5) / o.n) + (r() - 0.5) * (o.x1 - o.x0) / o.n * 0.6;
+    const [piel, pielSombra] = PIELES[Math.floor(r() * PIELES.length)];
+    const ropa = ROPAS[Math.floor(r() * ROPAS.length)], pelo = PEINADOS[Math.floor(r() * PEINADOS.length)];
+    const fase = r(), alto = 0.92 + r() * 0.16, yy = o.y + (r() - 0.5) * (o.r * 0.5), rr = o.r * (0.92 + r() * 0.16);
+    const caraR = r(), mira = (r() - 0.5) * 0.8;
+    if ((o.huecos || []).some(([a, b]) => x > a && x < b)) continue;
+    lista.push({ x, yy, rr, piel, pielSombra, ropa, pelo, fase, alto, caraR, mira });
+  }
+  lista.sort((a, b) => a.yy - b.yy);
+  return lista.map(p => {
+    const brinco = o.salta ? Math.abs(Math.sin((o.salta + p.fase) * Math.PI * 2.4)) * p.rr * 0.9 : 0;
+    const arriba = o.brazos === 'alto' || (o.brazos === 'mezcla' && p.fase > 0.5);
+    return persona(p.x, p.yy - brinco, p.rr, { quien: 'vecino', alto: p.alto, sinBotones: true, pelo: p.pelo, mira: o.mira ?? p.mira,
+      col: { piel: p.piel, pielSombra: p.pielSombra, ropa: p.ropa, ropaSombra: 'rgba(0,0,0,.22)', pelo: PELOS[Math.floor(p.fase * 5)], pantalon: '#2c2f3d', gorra: p.ropa, gorraVisera: '#2a2a33' },
+      cara: o.cara || (o.salta ? (p.caraR > 0.4 ? 'feliz' : 'habla') : (p.caraR > 0.5 ? 'normal' : 'alerta')),
+      brazoI: arriba ? 'alto' : 'abajo', brazoD: arriba ? 'alto' : 'abajo', parpadeo: o.t !== undefined && parpadea(o.t, p.fase * 9) });
+  }).join('');
+}
+
+// ---------------- Cocina de tu casa ----------------
+function cocina() {
+  const c = caja({ vp: [540, 900], fondo: [70, 470, 1010, 1330], colores: { pared: '#b8743e', paredOsc: '#5a3526', techo: '#2e1d22', piso: '#6a3a2a', pisoOsc: '#3a1d16' } });
+  let s = c.svg;
+  // azulejo detrás de la estufa y gabinetes
+  s += `<rect x="130" y="800" width="520" height="220" fill="#d9c7a8" opacity=".35"/>
+    ${[...Array(5)].map((_, i) => `<line x1="130" y1="${800 + i * 44}" x2="650" y2="${800 + i * 44}" stroke="#7a4a30" stroke-width="2" opacity=".4"/>`).join('')}
+    <rect x="120" y="540" width="540" height="220" rx="8" fill="#2f4a5a" stroke="${LINEA}" stroke-width="6"/>
+    ${[0, 1, 2].map(i => `<rect x="${140 + i * 175}" y="560" width="155" height="180" fill="#3a5a6a" stroke="${LINEA}" stroke-width="4"/><circle cx="${280 + i * 175}" cy="650" r="7" fill="#c9a23a"/>`).join('')}
+    <rect x="110" y="1020" width="560" height="300" fill="#2f4a5a" stroke="${LINEA}" stroke-width="6"/>
+    <rect x="100" y="1000" width="580" height="30" fill="#c9c4b0" stroke="${LINEA}" stroke-width="5"/>
+    <rect x="380" y="1040" width="240" height="250" fill="#e9e4d8" stroke="${LINEA}" stroke-width="5"/>
+    <rect x="400" y="1110" width="200" height="150" fill="#2a2a33" stroke="${LINEA}" stroke-width="4"/>
+    ${[0, 1, 2, 3].map(i => `<circle cx="${415 + i * 56}" cy="1070" r="11" fill="#2a2a33"/>`).join('')}
+    <rect x="440" y="950" width="110" height="60" rx="8" fill="#6a6a72" stroke="${LINEA}" stroke-width="5"/>
+    <rect x="740" y="640" width="230" height="680" rx="16" fill="#e9e4d8" stroke="${LINEA}" stroke-width="6"/>
+    <line x1="740" y1="880" x2="970" y2="880" stroke="${LINEA}" stroke-width="5"/>
+    <rect x="760" y="700" width="14" height="140" rx="6" fill="#9a9aa2"/><rect x="760" y="910" width="14" height="200" rx="6" fill="#9a9aa2"/>
+    <rect x="820" y="700" width="40" height="40" fill="#c8282e"/><rect x="880" y="740" width="34" height="34" fill="#2f6fd6"/><rect x="830" y="770" width="30" height="30" fill="#d9a23a"/>
+    <rect x="850" y="930" width="90" height="120" fill="#f2efe8" stroke="${LINEA}" stroke-width="3" transform="rotate(4 895 990)"/>
+    <text x="895" y="975" text-anchor="middle" font-family="Caveat" font-size="26" fill="#1d3a8a" transform="rotate(4 895 990)">turno</text>
+    <text x="895" y="1005" text-anchor="middle" font-family="Caveat" font-size="26" fill="#1d3a8a" transform="rotate(4 895 990)">noche 💉</text>`;
+  // foco colgante
+  s += `<line x1="540" y1="0" x2="540" y2="330" stroke="${LINEA}" stroke-width="5"/>
+    <path d="M470 330 L610 330 L580 290 L500 290 Z" fill="#3f7a5a" stroke="${LINEA}" stroke-width="5"/>
+    <ellipse cx="540" cy="345" rx="34" ry="26" fill="#fff6d0"/>`;
+  return s;
+}
+// Mesa redonda de la cocina, en primer plano. (x, y) centro de la cubierta.
+function mesa(x, y, w = 760) {
+  return `<rect x="${x - 22}" y="${y}" width="44" height="520" fill="#3a2418" stroke="${LINEA}" stroke-width="6"/>
+    <ellipse cx="${x}" cy="${y + 34}" rx="${w / 2}" ry="${w * 0.17}" fill="#4a2a1d" stroke="${LINEA}" stroke-width="6"/>
+    <ellipse cx="${x}" cy="${y}" rx="${w / 2}" ry="${w * 0.17}" fill="#8a4a2a" stroke="${LINEA}" stroke-width="6"/>
+    ${[...Array(5)].map((_, i) => `<path d="M${x - w * 0.42 + i * w * 0.2} ${y - w * 0.1} q${w * 0.04} ${w * 0.1} 0 ${w * 0.2}" fill="none" stroke="#6a3a22" stroke-width="3" opacity=".6"/>`).join('')}`;
+}
+
+// ---------------- Básquetbol ----------------
+// Poses (en unidades de r desde el hombro) para tirar, botar y defender.
+const POSE = {
+  tiroI: [[-0.45, -0.55], [0.3, -2.2]],
+  tiroD: [[0.5, -0.55], [-0.25, -2.3]],
+  boteD: [[0.45, 1.0], [0.95, 1.75]],
+  defI: [[-0.95, -0.1], [-1.55, -0.9]],
+  defD: [[0.95, -0.1], [1.55, -0.9]],
+  recibeI: [[-0.6, 0.6], [0.35, 0.55]],
+  recibeD: [[0.6, 0.6], [-0.35, 0.55]],
+  brazosCruzadosI: [[-0.3, 1.05], [0.95, 0.9]],
+  brazosCruzadosD: [[0.3, 1.05], [-0.95, 0.9]],
+  manoD: [[0.9, 0.7], [1.6, 0.35]],      // da la mano
+  manoI: [[-0.9, 0.7], [-1.6, 0.35]],
+  celularD: [[0.55, 0.55], [0.05, -0.6]],  // celular a la altura de la cara, grabando
+};
+// Altura del hombro sobre los pies, para poner el balón en la mano.
+const hombroSobrePies = (r, alto = 1) => r * 4.75 * alto;
+const manoEn = (x, y, r, alto, d, pose) => [x + d * r * 0.62 + pose[1][0] * r, y - hombroSobrePies(r, alto) + r * 0.25 + pose[1][1] * r];
+// Arco del tiro: p de 0 (sale de las manos) a 1 (llega al aro).
+function arcoTiro(p, de, aro, alto = 420) {
+  return [lerp(de[0], aro[0], p), lerp(de[1], aro[1], p) - 4 * alto * p * (1 - p)];
+}

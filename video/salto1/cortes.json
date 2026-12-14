@@ -1,0 +1,99 @@
+{
+  "intro": 0.6,
+  "cola": 2.4,
+  "cortes": [
+    [
+      "gancho",
+      null
+    ],
+    [
+      "torneo",
+      "sábado"
+    ],
+    [
+      "leo",
+      "leo graba"
+    ],
+    [
+      "reloj",
+      "faltan ocho segundos"
+    ],
+    [
+      "jugada",
+      "te la pasan"
+    ],
+    [
+      "entra",
+      "entra"
+    ],
+    [
+      "scouts",
+      "pero tú ves otra cosa"
+    ],
+    [
+      "harper",
+      "el primero"
+    ],
+    [
+      "ferrer",
+      "el segundo"
+    ],
+    [
+      "roberto",
+      "roberto ve la tarjeta"
+    ],
+    [
+      "mesa",
+      "esa noche"
+    ],
+    [
+      "decide",
+      "a quién le cuentas"
+    ]
+  ],
+  "marcas": {
+    "papeles": "dos papeles",
+    "texas": "a texas",
+    "espana": "a españa",
+    "firmar": "firmar uno",
+    "llena": "la cancha llena",
+    "roberto": "roberto, tu entrenador",
+    "nunca": "nunca grita",
+    "todos": "todos saben",
+    "mauti": "mauti",
+    "cierra": "te cierra",
+    "frenas": "frenas",
+    "tiras": "tiras",
+    "encima": "se te viene encima",
+    "mano": "te da la mano",
+    "beca": "beca completa",
+    "espera": "espera a que se vaya",
+    "valmar": "club valmar",
+    "septiembre": "te quiero en septiembre",
+    "color": "se le va el color",
+    "mama": "tu mamá",
+    "tarjetas": "dos tarjetas",
+    "leo": "a leo",
+    "roberto2": "a roberto",
+    "comenta": "comenta",
+    "uno": "puedes firmar uno"
+  },
+  "rojas": [],
+  "reemplazos": [
+    [
+      "dieciséis",
+      "16"
+    ]
+  ],
+  "sin_subs": [
+    [
+      "escena:decide",
+      "fin"
+    ]
+  ],
+  "subtitulos": {
+    "mayusculas": false,
+    "max_palabras": 6,
+    "max_letras": 30
+  }
+}

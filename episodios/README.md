@@ -33,3 +33,11 @@ Diseño completo en `guiones/la-alerta-temporada-2.md`. Son 10 partes y la histo
 | 10 | La última alerta (final, gana 🪢) | 82.5 s | 20 | Tarjeta del voto: "GANÓ" 🪢. El tablero viejo, la voz de Rosa por las bocinas, "MANDALA ABUELA", la última alerta al estadio, el suero y la placa que suena sin que venga nadie. Termina con "FIN" y la pregunta de la siguiente historia | `t2-parte-10-la-ultima-alerta/` |
 
 Los videos se regeneran desde `video/` con `./hacer_parteN.sh --publicar` (temporada 2: `./hacer_t2parteN.sh --publicar`).
+
+## El salto (historia nueva, estilo cálido)
+
+Diseño completo en `guiones/el-salto.md`. Cada parte termina con una decisión para los comentarios.
+
+| Parte | Título | Duración | Escenas | Gancho al inicio | Carpeta |
+|---|---|---|---|---|---|
+| 1 | Dos ofertas | 74.8 s | 12 | El tiro congelado, las dos tarjetas encima y "◀◀ 8 SEGUNDOS ANTES". Termina con decisión: 🏀 Leo o 🧢 Roberto | `el-salto-parte-01-dos-ofertas/` |

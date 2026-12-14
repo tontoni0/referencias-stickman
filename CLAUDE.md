@@ -6,7 +6,22 @@ Lee este archivo y `ESTADO_PROYECTO.md` antes de hacer cualquier cosa. Juntos ex
 
 Historia nueva de básquetbol, pedida por el usuario al terminar "La alerta". "Tú" eres un chavo de 16 años de la colonia Independencia, en Monterrey, que juega básquetbol mejor que nadie. Dos scouts lo ven jugar y le ofrecen una beca en un college de División 2 en Texas y un contrato con un club de la Euroliga en España. La historia sigue su camino hasta la noche del draft de la NBA, con una decisión para los comentarios al final de cada parte. Personajes que pidió el usuario: **Leo** (tu mejor amigo), **Roberto** (tu entrenador personal) y **Mauti** (se usó como el rival). Todo el diseño está en `guiones/el-salto.md`: personajes, secretos, cómo termina, las 3 temporadas, las dos rutas de la gran decisión (fin de la parte 4) y el guion de la parte 1.
 
-Se dibuja en el **estilo cálido** (ver "Estilo visual"). Todavía no hay ningún episodio producido. Antes de producir la parte 1 faltan tres cosas del usuario: la voz de ElevenLabs, el título de la serie ("El salto" es la propuesta) y si abre con gancho.
+Se dibuja en el **estilo cálido** (ver "Estilo visual"). Decidido por el usuario el 14/12: título **"El salto"**, voz **Pablo - Energetic Mexican Spanish** (`qKiF0EEU7wtRm1G2mLMh`, modelo `eleven_v4`) y la parte 1 abre con gancho (tiro congelado y "8 SEGUNDOS ANTES"). Terminada: parte 1 ("Dos ofertas", `episodios/el-salto-parte-01-dos-ofertas/`, código en `video/salto1/`). Sigue la parte 2 con el voto 🏀 Leo / 🧢 Roberto.
+
+### Voz de "El salto" (ElevenLabs por API, desde el 14/12)
+
+La clave de ElevenLabs está guardada como secreto de red del entorno: el proxy la agrega sola a las llamadas a `api.elevenlabs.io` (en el código manda `xi-api-key: proxy-injected`). No tiene permiso `user_read`, así que no se pueden consultar los créditos.
+
+1. Texto en `audio/saltoN/texto_voz.txt`, números con letra.
+2. `POST /v1/text-to-speech/qKiF0EEU7wtRm1G2mLMh/with-timestamps?output_format=mp3_44100_128` con `{"text", "model_id": "eleven_v4"}`. Regresa el audio en base64 y los tiempos por letra; se juntan en palabras con el mismo formato de `palabras.json` (ver el script en la FICHA de la parte 1). Así no hace falta transcribir. Cuesta 1 crédito por letra (unos 1,000 por parte).
+3. Pausas dramáticas con `lib/inserta_silencios.py` (parte 1: 1.4 s para el rebobinado y 0.9 s antes de "Entra").
+4. Si todavía no hay voz, `lib/tiempos_provisionales.py` arma un `palabras.json` provisional a ritmo de narrador para avanzar las escenas.
+
+### Continuidad de "El salto"
+
+| Parte | Datos que no deben cambiar |
+|---|---|
+| 1 · Dos ofertas | Sábado, final del torneo de la colonia Independencia, Monterrey, 40 grados. Halcones (tú, número 11, jersey blanco con rojo) contra Titanes (Mauti, número 3, negro con dorado). Marcador de cartón 48-49, faltan 8 segundos. Recibes, Mauti te cierra, frenas, tiras y entra (50-49). Leo graba desde la malla; Roberto en la banca, brazos cruzados, no grita. Harper: polo azul, tarjeta "BRAZOS VALLEY UNIVERSITY · NCAA DIVISIÓN II · TEXAS · Coach D. Harper", beca completa, te da la mano. Ferrer: chamarra negra y bufanda guinda, tarjeta "CLUB VALMAR · EUROLIGA · ESPAÑA · Andrés Ferrer · scout": "No te quiero en cuatro años. Te quiero en septiembre." Roberto ve la tarjeta de Ferrer, se pone pálido y se le cae el silbato; Ferrer lo mira desde atrás. Esa noche tu mamá (uniforme verde agua) llega del turno y encuentra las dos tarjetas en la mesa redonda de la cocina (foco verde colgante, refri con imanes y la nota "turno noche"). Decisión: 🏀 a Leo / 🧢 a Roberto. |
 
 ## De qué trata "La alerta" (terminada)
 
@@ -160,7 +175,7 @@ Del narrador: segunda persona, sin palabras con género para "tú" (nada de "dor
 
 Desde `video/`. La temporada 2, parte 9 (`t2parte9/`) es el ejemplo más reciente que termina con decisión y la parte 10 (`t2parte10/`) el que termina con una pregunta abierta (los dos sin gancho con rebobinado); la parte 4 es el ejemplo con gancho.
 
-1. **Guion:** toma la parte del guion de la serie y define el gancho (momento más tenso para abrir).
+1. **Guion:** ("El salto": `guiones/el-salto.md`; la parte 1 `video/salto1/` es el ejemplo en estilo cálido) toma la parte del guion de la serie y define el gancho (momento más tenso para abrir).
 2. **Voz:** en ElevenLabs crea un flujo (`creative_create_flow`), genera la voz con `creative_generate_speech`: voz `lr39dERdpNg6kPUtWZTO` ("Alejandro - Horror y Misterio"), modelo `eleven_v4`, 2 tomas (el valor por omisión). Usa `[whispering]` antes de la última frase de suspenso. Escribe los números con letra ("tres catorce"). Guarda el texto en `audio/parteN/texto_voz.txt`. Desde el 07/11 se usa otra cuenta de ElevenLabs (la anterior llegó al límite del mes); la voz es de la biblioteca y tiene el mismo ID en las dos. Antes de generar, `estimate_only` dice cuánto cuesta (unos 1,000 créditos por toma).
 3. **Descarga** las tomas a `audio/parteN/take1.mp3` y `take2.mp3` de inmediato: las URLs firmadas caducan en 2 horas.
 4. **Procesa** la toma elegida hasta que dure unos 60 a 70 s (ver paso 5 para los tiempos). Si se pierde una pausa dramática, devuélvela con `lib/inserta_silencios.py`, que también corre los tiempos de `palabras.json`. Las partes 4 y 5 son los ejemplos más recientes (comandos en su `FICHA.md`).

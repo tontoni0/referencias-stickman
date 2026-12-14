@@ -201,8 +201,6 @@ Unas 165 palabras. A ritmo de narración deportiva (más rápida que la voz de t
 
 Ambiente de cancha (gente, tenis en el concreto, bote del balón sintetizado con ffmpeg), un "tic" de reloj en la escena 4, silencio de 0.6 s antes de "Entra", red del aro y gritos. Música: un ritmo de hip hop suave hecho con ffmpeg o sin música. Como en "La alerta", todo sintetizado y 10 dB debajo de la voz.
 
-### Pendiente antes de producir
+### Cómo quedó (14/12)
 
-1. **Voz.** La voz de "La alerta" ("Alejandro - Horror y Misterio") es de terror. Para esta historia hace falta una voz de ElevenLabs de chavo joven, con acento mexicano y energía de narración deportiva. Elegirla con el usuario.
-2. **Título de la serie.** "El salto" es la propuesta. Otras opciones: "Dos ofertas", "De la colonia a la NBA", "El 11".
-3. **Gancho.** Confirmar si la parte 1 abre con el tiro congelado y "8 SEGUNDOS ANTES".
+Producida con la voz de Pablo (`qKiF0EEU7wtRm1G2mLMh`). Cambios frente a la tabla de escenas: el gancho no es la cocina sino **el tiro congelado** en el aire, con las dos tarjetas de los scouts encima mientras se dice el primer párrafo; luego rebobina con "◀◀ 8 SEGUNDOS ANTES" y el marcador de la escena 2 ya dice 48-49. La decisión dice "¿A Leo o a Roberto? Comenta." Código en `video/salto1/`.
