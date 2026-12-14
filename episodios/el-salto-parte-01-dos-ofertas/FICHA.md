@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Video** | `el_salto_parte1.mp4` · DURACION · 1080x1920 · 30 fps · H.264 + AAC · TAMANO · LUFS |
+| **Video** | `el_salto_parte1.mp4` · 74.8 s · 1080x1920 · 30 fps · H.264 + AAC · 42 MB · -16.6 LUFS |
 | **Estado** | Terminado. Primer episodio en el estilo cálido |
 | **Escenas** | 12 · ver `escenas.md` y `hoja_de_escenas.jpg` |
 | **Inicio** | Gancho: el tiro ganador congelado en el aire, "EL SALTO · PARTE 1", y las dos tarjetas encima (Texas y España). Rebobina con "◀◀ 8 SEGUNDOS ANTES" |
