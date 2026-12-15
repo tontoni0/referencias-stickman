@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Video** | `cinco_estrellas_parte1.mp4` · DURACION · 1080x1920 · 30 fps · H.264 + AAC · PESO · LUFS |
+| **Video** | `cinco_estrellas_parte1.mp4` · 76.5 s · 1080x1920 · 30 fps · H.264 + AAC · 25 MB · -16.7 LUFS |
 | **Estado** | Terminado. Primer episodio de la historia del asesino (ganó 🔪 en la parte 10 de "La alerta"), en el estilo cálido |
 | **Escenas** | 16 · ver `escenas.md` y `hoja_de_escenas.jpg` |
 | **Inicio** | Gancho: 11:40 p. m. en tu cuarto; el celular vibra con un pedido de Daniel R. a TU CASA. Título "CINCO ESTRELLAS · PARTE 1 · la historia que pidieron: 🔪". Se congela en "no pediste nada" y rebobina "◀◀ 3 HORAS ANTES" |
