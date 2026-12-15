@@ -1,8 +1,20 @@
 # Estado del proyecto
 
-Última actualización: 14 de diciembre de 2026 (estilo cálido e historia nueva "El salto").
+Última actualización: 15 de diciembre de 2026 (historia nueva "Cinco estrellas", parte 1).
 
-## Historia actual: "El salto"
+## Historia actual: "Cinco estrellas"
+
+La historia del asesino (ganó 🔪 en la parte 10 de "La alerta"). Diseñada en `guiones/cinco-estrellas.md` (temporada 1 de 8 partes, con la verdad, el final y cómo se respeta cada voto). Estilo cálido; personajes y lugares en `video/lib/estrellas.js`, hoja en `referencias/personajes/hoja_cinco_estrellas.png`. Voz de Alejandro (la de "La alerta") por la API de ElevenLabs.
+
+| Parte | Título | Duración | Escenas | Video | Créditos ElevenLabs |
+|---|---|---|---|---|---|
+| 1 | El pedido (decisión: 🔒 te quedas a esperarlo / 🏍️ vas a su casa a buscarla) | 76.5 s | 16 | `episodios/cinco-estrellas-parte-01-el-pedido/cinco_estrellas_parte1.mp4` | ~940 (una toma) |
+
+Falta dibujar para las siguientes partes: la azotea y el cuarto de la pared de tickets en la casa 14, la tapa de la cisterna, la moto amarilla de Tommy, el hospital, las oficinas de "mandadito".
+
+## "El salto" (en pausa)
+
+El 15/12 el usuario pidió seguir con la historia del asesino. "El salto" queda con la parte 1 hecha; si se retoma, sigue la parte 2 con el voto 🏀 Leo / 🧢 Roberto.
 
 Diseñada en `guiones/el-salto.md` (3 temporadas: 8, 10 y 8 partes). Ningún episodio producido todavía. Estilo cálido listo en `video/lib/calido.js` y `video/lib/salto.js`, con hoja de personajes en `referencias/personajes/hoja_el_salto.png`.
 
@@ -129,6 +141,7 @@ Cada carpeta tiene `FICHA.md` con el código, la voz, los recursos y los comando
 18. **ElevenLabs**: el 07/11 la cuenta original llegó al límite del mes (las tomas fallan con "exceeds your quota" y no se cobran). Se cambió a otra cuenta. Si vuelve a pasar, revisar créditos con `estimate_only` antes de generar.
 19. **Temporada 2, parte 9**: la bocina del estadio ("No evacuamos mordidos") y el radio de Rosa ("Hoy a las 3:14...") son la voz del narrador con filtro de megáfono y de radio. Los pitidos en clave van a unos 25 ms por unidad. Pedir al usuario que revise que se entiendan.
 20. **Temporada 2, parte 10**: dura unos 83 s, más que el rango de 60 a 80 s, porque cierra la historia. La voz de Rosa por las bocinas es la del narrador con filtro de megáfono y dos copias retrasadas (eco de ciudad); pedir al usuario que revise que se entienda.
+21. **"Cinco estrellas", parte 1**: el audio no lo ha escuchado nadie (efectos de 7 a 14 dB debajo de la voz). En la moto, los brazos quedan escondidos detrás del carenado y solo se ven los guantes en el manubrio. La patrulla y el pasillo no siguen una escala real (es caricatura).
 
 ## Lo que no está en GitHub
 
@@ -141,14 +154,16 @@ Cada carpeta tiene `FICHA.md` con el código, la voz, los recursos y los comando
 
 ## Próximos pasos
 
-**"El salto"**: que el usuario revise el video y el audio de la parte 1 y la publique; leer el voto (🏀 Leo / 🧢 Roberto) y hacer la parte 2.
+**"Cinco estrellas"**: que el usuario revise el video y el audio de la parte 1 en su celular y la publique (título, portada y comentario fijado en su `FICHA.md`); leer el voto (🔒 / 🏍️) y hacer la parte 2 según la tabla "Cómo se respeta cada voto" de `guiones/cinco-estrellas.md`.
+
+**"El salto"** (en pausa): la parte 1 está hecha; si se retoma, leer el voto (🏀 Leo / 🧢 Roberto) y hacer la parte 2.
 
 **"La alerta"** (terminada):
 
 1. Fusionar el PR a `main` para que una sesión nueva lo vea todo en la rama principal.
 2. Que el usuario revise el audio de las partes 1 a 10, sobre todo los aullidos de la parte 5, los golpes de la parte 6, los pitidos en clave de la temporada 2, parte 1, y la voz de radio de la temporada 2, parte 7.
 3. Publicar las partes 1 a 10 de la temporada 2 con el comentario fijado de cada `FICHA.md`.
-4. Leer los comentarios de la parte 10 (👻 fantasmas, 🛸 ovnis, 🔪 un asesino o ideas propias) y diseñar la historia nueva. "La ofrenda" (`guiones/la-ofrenda-short-interactivo.md`) ya es una idea paranormal escrita.
+4. Ya se eligió la historia nueva con los comentarios de la parte 10: ganó 🔪 un asesino ("Cinco estrellas"). "La ofrenda" (`guiones/la-ofrenda-short-interactivo.md`) sigue como idea paranormal por si después piden 👻.
 5. Decidir si se rehace el inicio de las partes 1 y 2 con flash-forward.
 6. Versión larga y portadas.
 
@@ -185,3 +200,4 @@ Cada carpeta tiene `FICHA.md` con el código, la voz, los recursos y los comando
 | 02/11 | Parte 6 terminada ("La bodega", interactiva): 17 escenas. Nuevas piezas en `lib/`: `sinCinta` en `caraChispa()`, clases de la tarjeta de decisión; `linea_de_tiempo.py` ignora etiquetas como `[whispering]`. Partes 3 a 5 dan la misma línea de tiempo después del cambio |
 | 14/12 | Estilo cálido (`video/lib/calido.js`), personajes y cancha de "El salto" (`video/lib/salto.js`), hojas de personajes nuevas, video de referencia del estilo y guion de "El salto" (`guiones/el-salto.md`) |
 | 14/12 | "El salto", parte 1 (Dos ofertas) terminada: voz de Pablo, 12 escenas, público, tiro animado, tarjetas de los scouts, cocina |
+| 15/12 | Historia nueva "Cinco estrellas" (el asesino, ganó 🔪): guion de la temporada 1 (`guiones/cinco-estrellas.md`), personajes y lugares (`video/lib/estrellas.js`), hoja de personajes y parte 1 ("El pedido") terminada: 16 escenas, voz de Alejandro por API. "El salto" queda en pausa |

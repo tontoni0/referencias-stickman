@@ -2,7 +2,9 @@
 
 Serie de videos cortos de stickman en español: **La alerta**, una historia de zombies en una unidad habitacional de la Ciudad de México. Está completa: temporada 1 (8 partes) y temporada 2 (10 partes, con el final).
 
-Historia nueva en diseño: **El salto**, un chavo de 16 años de Monterrey con dos ofertas de básquetbol (college en Texas o Euroliga en España) y el camino hasta la NBA. Usa el estilo cálido. Guion en `guiones/el-salto.md`.
+Historia actual: **Cinco estrellas**, un asesino que califica con cinco estrellas a los repartidores que no se dieron cuenta. Tú repartes comida en moto en Guadalajara y tú sí te diste cuenta. Estilo cálido. Guion en `guiones/cinco-estrellas.md`.
+
+En pausa: **El salto**, un chavo de 16 años de Monterrey con dos ofertas de básquetbol (college en Texas o Euroliga en España) y el camino hasta la NBA. Usa el estilo cálido. Guion en `guiones/el-salto.md`.
 
 | Carpeta | Qué hay |
 |---|---|

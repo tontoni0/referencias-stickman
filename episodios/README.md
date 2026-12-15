@@ -41,3 +41,13 @@ Diseño completo en `guiones/el-salto.md`. Cada parte termina con una decisión 
 | Parte | Título | Duración | Escenas | Gancho al inicio | Carpeta |
 |---|---|---|---|---|---|
 | 1 | Dos ofertas | 74.8 s | 12 | El tiro congelado, las dos tarjetas encima y "◀◀ 8 SEGUNDOS ANTES". Termina con decisión: 🏀 Leo o 🧢 Roberto | `el-salto-parte-01-dos-ofertas/` |
+
+## Cinco estrellas (historia del asesino, estilo cálido)
+
+Diseño completo en `guiones/cinco-estrellas.md`. Ganó 🔪 en la pregunta del final de "La alerta". Cada parte termina con una decisión para los comentarios.
+
+| Parte | Título | Duración | Escenas | Gancho al inicio | Carpeta |
+|---|---|---|---|---|---|
+| 1 | El pedido | 76.5 s | 16 | 11:40 p. m.: la app te manda un pedido a tu casa; "◀◀ 3 HORAS ANTES". Termina con decisión: 🔒 te quedas a esperarlo o 🏍️ vas a su casa a buscarla | `cinco-estrellas-parte-01-el-pedido/` |
+
+Se regeneran desde `video/` con `./hacer_estrellasN.sh --publicar`.

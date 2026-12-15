@@ -1,0 +1,134 @@
+{
+  "intro": 0.6,
+  "cola": 2.6,
+  "cortes": [
+    [
+      "gancho",
+      null
+    ],
+    [
+      "moto",
+      "repartes"
+    ],
+    [
+      "pedido",
+      "pedido 4471"
+    ],
+    [
+      "privada",
+      "una privada"
+    ],
+    [
+      "puerta",
+      "pero la puerta"
+    ],
+    [
+      "pasillo",
+      "atrás"
+    ],
+    [
+      "sena",
+      "no grita"
+    ],
+    [
+      "auxilio",
+      "es la seña"
+    ],
+    [
+      "cierra",
+      "la puerta se cierra"
+    ],
+    [
+      "patrulla",
+      "llamas"
+    ],
+    [
+      "pijama",
+      "daniel les abre"
+    ],
+    [
+      "vacia",
+      "la casa está vacía"
+    ],
+    [
+      "sonrie",
+      "el policía se va"
+    ],
+    [
+      "cuarto",
+      "once cuarenta@2"
+    ],
+    [
+      "pedido2",
+      "daniel r. entregar"
+    ],
+    [
+      "decide",
+      "te quedas"
+    ]
+  ],
+  "marcas": {
+    "pedidoT": "te llega un pedido",
+    "tucasa": "a tu casa",
+    "nada": "no pediste nada",
+    "guada": "guadalajara",
+    "num": "pedido 4471",
+    "daniel": "daniel r. cinco",
+    "estrellas": "cinco estrellas",
+    "propina": "buena propina",
+    "nota": "la nota dice",
+    "timbre": "no toques el timbre",
+    "abre": "se abre antes",
+    "sonrie": "daniel sonríe",
+    "camisa": "camisa planchada",
+    "nombre": "dice tu nombre",
+    "muchacha": "una muchacha",
+    "silla": "en una silla",
+    "grita": "no grita",
+    "mano": "levanta la mano",
+    "pulgar": "esconde el pulgar",
+    "dedos": "cierra los dedos",
+    "sena": "es la seña",
+    "cierra": "la puerta se cierra",
+    "maneja": "maneja con cuidado",
+    "llamas": "llamas al",
+    "veinte": "veinte minutos",
+    "pijama": "les abre en pijama",
+    "vacia": "está vacía",
+    "nosilla": "no hay silla",
+    "nadie": "no hay nadie",
+    "seva": "el policía se va",
+    "tesonrie": "y daniel te sonríe",
+    "vibra": "la app vibra",
+    "danielR": "daniel r. entregar",
+    "entregar": "entregar en",
+    "tucasa2": "tu casa. nota",
+    "nota2": "nota: esta vez",
+    "toca": "sí toca el timbre",
+    "quedas": "te quedas",
+    "buscarla": "vas a su casa",
+    "comenta": "comenta"
+  },
+  "rojas": [],
+  "reemplazos": [
+    [
+      "cuatro mil cuatrocientos setenta y uno",
+      "#4471"
+    ],
+    [
+      "nueve uno uno",
+      "911"
+    ]
+  ],
+  "sin_subs": [
+    [
+      "escena:decide",
+      "fin"
+    ]
+  ],
+  "subtitulos": {
+    "mayusculas": false,
+    "max_palabras": 6,
+    "max_letras": 30
+  }
+}

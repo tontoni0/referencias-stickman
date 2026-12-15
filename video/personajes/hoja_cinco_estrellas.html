@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Cinco estrellas · personajes</title>
+<link rel="stylesheet" href="../lib/estilo.css">
+<style>
+  .et { position: absolute; font: 800 44px Inter, sans-serif; color: #fff3e0; text-align: center; width: 360px; text-shadow: 0 3px 10px #000, 0 0 3px #000; }
+  .fn { position: absolute; font: 600 24px Inter, sans-serif; color: #e0d4ff; text-align: center; width: 360px; text-shadow: 0 2px 6px #000; }
+  .tit { position: absolute; top: 40px; width: 100%; text-align: center; font-family: Oswald; font-weight: 700; font-size: 116px; letter-spacing: 4px; color: #fff; text-shadow: 0 6px 0 #7b3fe4, 0 10px 30px #000; }
+  .sub { position: absolute; top: 196px; width: 100%; text-align: center; font: 600 32px Inter, sans-serif; color: #f0e8ff; text-shadow: 0 2px 8px #000; }
+</style>
+</head>
+<body>
+<!-- Hoja oficial de personajes de "Cinco estrellas". Se dibuja con video/lib/calido.js, salto.js y estrellas.js.
+     npm run hoja-cinco-estrellas  (deja referencias/personajes/hoja_cinco_estrellas.png) -->
+<div id="stage"></div>
+<script src="../lib/dibujo.js"></script>
+<script src="../lib/calido.js"></script>
+<script src="../lib/salto.js"></script>
+<script src="../lib/estrellas.js"></script>
+<script>
+  document.body.insertAdjacentHTML('afterbegin', defsSVG);
+  const r = 56;
+  const celdas = [
+    [180, 830, 'Tú', 'repartes de noche', ESTRELLAS.tu(180, 830, r, { mochila: true, cara: 'serio', mira: 0.3, brazoD: 'pecho', objeto: 'celular' })],
+    [540, 830, 'Daniel R.', 'cliente · cinco estrellas', ESTRELLAS.daniel(540, 830, r, { cara: 'normal', boca: 'sonrisa', mira: 0 })],
+    [900, 830, 'Lucía', 'la muchacha de la silla', ESTRELLAS.lucia(900, 830, r, { cara: 'miedo', mira: -0.3 })],
+    [180, 1340, 'Tú · moto', 'con casco', ESTRELLAS.tu(180, 1340, r, { casco: true, mochila: true, cara: 'alerta' })],
+    [540, 1340, 'Daniel · pijama', 'veinte minutos después', ESTRELLAS.daniel(540, 1340, r, { pijama: true, cara: 'normal', boca: 'sonrisa', mira: -0.4 })],
+    [900, 1340, 'Treviño', 'comandante', ESTRELLAS.policia(900, 1340, r, { cara: 'serio', brazoI: 'cadera', brazoD: 'cadera', mira: -0.3 })],
+    [330, 1790, 'Tommy', 'tu amigo · también reparte', ESTRELLAS.tommy(330, 1790, r, { cara: 'feliz', brazoD: 'explica' })],
+    [750, 1790, 'Agente Medina', 'la que sí te cree', ESTRELLAS.medina(750, 1790, r, { cara: 'serio', brazoI: 'pecho', mira: -0.5 })],
+  ];
+  document.getElementById('stage').innerHTML = `<svg class="lienzo" width="1080" height="1920" viewBox="0 0 1080 1920">
+      ${privada({ cartel: false, luz14: 1 })}
+      <rect width="1080" height="1920" fill="#120e22" opacity=".45"/>
+      ${celdas.map(c => sombraPiso(c[0], c[1] + 4, 120)).join('')}
+      ${celdas.map(c => c[4]).join('')}
+      ${luces([{ x: 540, y: 900, r: 1100, color: '#ffcf7a', fuerza: 0.35 }, { x: 100, y: 1600, r: 700, color: '#7b3fe4', fuerza: 0.3 }], { sombra: 0.8, cy: 0.5 })}
+    </svg>
+    <div class="tit">CINCO ESTRELLAS</div>
+    <div class="sub">Personajes · video/lib/estrellas.js</div>
+    ${celdas.map(([x, y, et, fn]) => `<div class="et" style="left:${x - 180}px;top:${y + 6}px">${et}</div><div class="fn" style="left:${x - 180}px;top:${y + 58}px">${fn}</div>`).join('')}`;
+  function render() {}
+</script>
+</body>
+</html>
