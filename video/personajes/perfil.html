@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><title>Foto de perfil</title>
+<link rel="stylesheet" href="../lib/estilo.css">
+<style>html,body{margin:0;width:1080px;height:1080px;overflow:hidden;background:#000}</style>
+</head>
+<body>
+<!-- Foto de perfil del canal (1080x1080, segura para recorte circular).
+     node render.js personajes/perfil.html salida/perfil --cuadros 0 --ancho 1080 --alto 1080 -->
+<div id="stage"></div>
+<script src="../lib/dibujo.js"></script>
+<script src="../lib/calido.js"></script>
+<script src="../lib/salto.js"></script>
+<script>
+  document.body.insertAdjacentHTML('afterbegin', defsSVG);
+  const r = 210, x = 540, y = 440 + 6.2 * r;
+  document.getElementById('stage').innerHTML = `<svg width="1080" height="1080" viewBox="0 0 1080 1080">
+    <defs><radialGradient id="fondoP" cx="50%" cy="42%" r="65%">
+      <stop offset="0" stop-color="#ffb35c"/><stop offset="0.55" stop-color="#e0612b"/><stop offset="1" stop-color="#4a1c3a"/>
+    </radialGradient></defs>
+    <rect width="1080" height="1080" fill="url(#fondoP)"/>
+    ${SALTO.tu(x, y, r, { juega: true, cara: 'normal', jersey: { ...JERSEY.colonia, letras: '' } })}
+    ${balon(790, 860, 140, -20)}
+    ${luces([{ x: 760, y: 220, r: 520, color: '#ffd27a', fuerza: 0.45 }])}
+  </svg>`;
+</script>
+</body></html>
