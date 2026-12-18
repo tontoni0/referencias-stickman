@@ -204,3 +204,9 @@ Ambiente de cancha (gente, tenis en el concreto, bote del balón sintetizado con
 ### Cómo quedó (14/12)
 
 Producida con la voz de Pablo (`qKiF0EEU7wtRm1G2mLMh`). Cambios frente a la tabla de escenas: el gancho no es la cocina sino **el tiro congelado** en el aire, con las dos tarjetas de los scouts encima mientras se dice el primer párrafo; luego rebobina con "◀◀ 8 SEGUNDOS ANTES" y el marcador de la escena 2 ya dice 48-49. La decisión dice "¿A Leo o a Roberto? Comenta." Código en `video/salto1/`.
+
+## Parte 2 · El video (ganó 🏀 Leo)
+
+### Cómo quedó (18/12)
+
+Sin gancho: abre con la tarjeta "USTEDES ELIGIERON 🏀 A LEO". La parte se hizo en la noche de la final (no en el cuarto al otro día): le tocas la ventana a Leo, él grita y brinca en la cama, se queda callado y confiesa ("Fui yo"). Lo nuevo frente al diseño: Valmar le contestó a Leo hace dos semanas ("Queremos verlo en persona. ¿Cuándo es la final?"), así que la visita de Ferrer fue por los dos: venía por Mauti y el correo de Leo le dijo dónde verte a ti. Al día siguiente Mauti te espera solo en la cancha y te reta a 11. Leo graba desde afuera de la malla. Decisión: 🔥 Sí / 🧊 No, no tengo nada que probar. Texto en `video/audio/salto2/texto_voz.txt`, código en `video/salto2/`.

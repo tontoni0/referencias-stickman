@@ -203,3 +203,59 @@ const manoEn = (x, y, r, alto, d, pose) => [x + d * r * 0.62 + pose[1][0] * r, y
 function arcoTiro(p, de, aro, alto = 420) {
   return [lerp(de[0], aro[0], p), lerp(de[1], aro[1], p) - 4 * alto * p * (1 - p)];
 }
+
+// ---------------- Parte 2 ----------------
+// Cuarto de Leo: paredes moradas, tira de LED en el techo, pósters, escritorio con monitor y cama a la izquierda.
+// led: 0-1 (brillo de la tira). Regresa el svg del cuarto sin luces; las luces van aparte con luzCuartoLeo().
+function cuartoLeo(o = {}) {
+  const c = caja({ vp: [540, 880], fondo: [90, 430, 990, 1300], colores: { pared: '#4a3a7a', paredOsc: '#2a1f4a', techo: '#1a1430', piso: '#5a3a3a', pisoOsc: '#2e1c22' } });
+  let s = c.svg;
+  // tira de LED en el borde del techo
+  s += `<rect x="90" y="430" width="900" height="12" fill="#e070ff" opacity="${0.5 + 0.5 * (o.led ?? 1)}"/>`;
+  // ventana con protección (de noche)
+  s += ventana(600, 560, 300, 300, { cielo: 'noche', semilla: 7, luces: 0.25 });
+  s += [0, 1, 2, 3].map(i => `<line x1="${630 + i * 80}" y1="560" x2="${630 + i * 80}" y2="860" stroke="#1b1420" stroke-width="10"/>`).join('');
+  // pósters: un aro, un 11 y uno de "NBA" genérico (silueta)
+  s += `<g transform="rotate(-3 250 640)"><rect x="160" y="520" width="200" height="270" fill="#f2c14e" stroke="${LINEA}" stroke-width="5"/>
+      <circle cx="260" cy="620" r="60" fill="#e07a2e" stroke="${LINEA}" stroke-width="5"/><path d="M200 620 h120 M260 560 v120" stroke="${LINEA}" stroke-width="4"/>
+      <text x="260" y="760" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="40" fill="${LINEA}">BALLIN'</text></g>
+    <g transform="rotate(4 450 600)"><rect x="390" y="510" width="150" height="200" fill="#c8282e" stroke="${LINEA}" stroke-width="5"/>
+      <text x="465" y="650" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="110" fill="#f2efe8" stroke="${LINEA}" stroke-width="3">11</text>
+      <text x="465" y="690" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="30" fill="#f2efe8">la Indepe</text></g>`;
+  // escritorio con monitor (pantalla azul) a la derecha
+  s += `<rect x="640" y="1080" width="330" height="26" fill="#3a2a2a" stroke="${LINEA}" stroke-width="5"/>
+    <rect x="660" y="1106" width="18" height="190" fill="#2a1d22"/><rect x="930" y="1106" width="18" height="190" fill="#2a1d22"/>
+    <rect x="690" y="900" width="250" height="160" rx="10" fill="#14101e" stroke="${LINEA}" stroke-width="6"/>
+    <rect x="704" y="914" width="222" height="132" fill="${o.monitor || '#5ab0ff'}"/>
+    <text x="815" y="995" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="34" fill="#fff" opacity=".85">@el11delaindepe</text>
+    <rect x="800" y="1060" width="30" height="22" fill="#14101e"/>`;
+  // cama a la izquierda
+  s += cama(90, 1500, 560, '#2f6a8a') + cobija(90, 1500, 560, '#2f6a8a');
+  return s;
+}
+const luzCuartoLeo = (o = {}) => luces([{ x: 540, y: 430, r: 900, color: '#d060ff', fuerza: 0.55 * (o.led ?? 1) },
+  { x: 815, y: 980, r: 420, color: '#5ab0ff', fuerza: 0.45 }, { x: 750, y: 700, r: 260, color: '#7f8aff', fuerza: 0.2 }], { sombra: 0.9, cy: 0.42 });
+
+// Fachada de la casa de Leo de noche: pared pintada, ventana con protección y luz morada adentro.
+// Regresa { atras, frente }: atras va antes de Leo (el cuarto que se ve), frente después (protección y marco).
+const VENTANA_LEO = [430, 640, 520, 460];   // x, y, w, h
+function fachadaLeo() {
+  const [x, y, w, h] = VENTANA_LEO;
+  const atras = `<rect width="1080" height="1920" fill="#1d1a3a"/>
+    <rect x="0" y="300" width="1080" height="1300" fill="#3f8a7a"/>
+    ${[...Array(9)].map((_, i) => `<line x1="0" y1="${360 + i * 140}" x2="1080" y2="${360 + i * 140}" stroke="#2f6a5e" stroke-width="3" opacity=".5"/>`).join('')}
+    <rect x="0" y="1600" width="1080" height="320" fill="#3a3640"/><rect x="0" y="1600" width="1080" height="18" fill="#6a6670"/>
+    <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#7a3aa8"/>
+    <rect x="${x}" y="${y}" width="${w}" height="40" fill="#e070ff" opacity=".8"/>
+    <rect x="${x + 40}" y="${y + 120}" width="150" height="200" fill="#f2c14e" opacity=".8"/>
+    <rect x="${x + 330}" y="${y + 90}" width="120" height="160" fill="#c8282e" opacity=".8"/>`;
+  const frente = `${[...Array(7)].map((_, i) => `<line x1="${x + 30 + i * 77}" y1="${y}" x2="${x + 30 + i * 77}" y2="${y + h}" stroke="#1b1420" stroke-width="12"/>`).join('')}
+    <line x1="${x}" y1="${y + h / 2}" x2="${x + w}" y2="${y + h / 2}" stroke="#1b1420" stroke-width="12"/>
+    ${[...Array(6)].map((_, i) => `<circle cx="${x + 68 + i * 77}" cy="${y + h / 2}" r="22" fill="none" stroke="#1b1420" stroke-width="9"/>`).join('')}
+    <rect x="${x - 20}" y="${y - 20}" width="${w + 40}" height="${h + 40}" fill="none" stroke="#e9e4d8" stroke-width="26"/>
+    <rect x="${x - 34}" y="${y + h + 16}" width="${w + 68}" height="26" fill="#e9e4d8" stroke="${LINEA}" stroke-width="5"/>
+    <line x1="0" y1="250" x2="1080" y2="330" stroke="${LINEA}" stroke-width="5"/>
+    <rect x="80" y="420" width="40" height="1180" fill="#5a5660" stroke="${LINEA}" stroke-width="5"/>`;
+  return { atras, frente };
+}
+const luzFachadaLeo = () => luces([{ x: 690, y: 870, r: 620, color: '#c050ff', fuerza: 0.7 }, { x: 100, y: 300, r: 500, color: '#ffb347', fuerza: 0.35 }], { sombra: 0.95, cy: 0.5 });

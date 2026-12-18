@@ -1,14 +1,15 @@
 # Estado del proyecto
 
-Última actualización: 14 de diciembre de 2026 (estilo cálido e historia nueva "El salto").
+Última actualización: 18 de diciembre de 2026 ("El salto", parte 2).
 
 ## Historia actual: "El salto"
 
-Diseñada en `guiones/el-salto.md` (3 temporadas: 8, 10 y 8 partes). Ningún episodio producido todavía. Estilo cálido listo en `video/lib/calido.js` y `video/lib/salto.js`, con hoja de personajes en `referencias/personajes/hoja_el_salto.png`.
+Diseñada en `guiones/el-salto.md` (3 temporadas: 8, 10 y 8 partes). Partes 1 y 2 producidas. Estilo cálido listo en `video/lib/calido.js` y `video/lib/salto.js`, con hoja de personajes en `referencias/personajes/hoja_el_salto.png`.
 
 | Parte | Título | Duración | Escenas | Video | Créditos ElevenLabs |
 |---|---|---|---|---|---|
 | 1 | Dos ofertas (decisión: 🏀 Leo / 🧢 Roberto) | 74.8 s | 12 | `episodios/el-salto-parte-01-dos-ofertas/el_salto_parte1.mp4` | ~1,000 (más ~450 de las pruebas de voz) |
+| 2 | El video (ganó 🏀; decisión: 🔥 Sí / 🧊 No) | 65.7 s | 13 | `episodios/el-salto-parte-02-el-video/el_salto_parte2.mp4` | ~880 |
 
 Decidido el 14/12: título "El salto", voz Pablo (`qKiF0EEU7wtRm1G2mLMh`), la parte 1 con gancho. ElevenLabs conectado por API (secreto de red del entorno).
 
@@ -141,7 +142,7 @@ Cada carpeta tiene `FICHA.md` con el código, la voz, los recursos y los comando
 
 ## Próximos pasos
 
-**"El salto"**: que el usuario revise el video y el audio de la parte 1 y la publique; leer el voto (🏀 Leo / 🧢 Roberto) y hacer la parte 2.
+**"El salto"**: que el usuario revise y publique la parte 2; leer el voto (🔥 Sí / 🧊 No) y hacer la parte 3 ("Uno contra uno", ver la tabla de votos en `guiones/el-salto.md`).
 
 **"La alerta"** (terminada):
 
@@ -185,3 +186,5 @@ Cada carpeta tiene `FICHA.md` con el código, la voz, los recursos y los comando
 | 02/11 | Parte 6 terminada ("La bodega", interactiva): 17 escenas. Nuevas piezas en `lib/`: `sinCinta` en `caraChispa()`, clases de la tarjeta de decisión; `linea_de_tiempo.py` ignora etiquetas como `[whispering]`. Partes 3 a 5 dan la misma línea de tiempo después del cambio |
 | 14/12 | Estilo cálido (`video/lib/calido.js`), personajes y cancha de "El salto" (`video/lib/salto.js`), hojas de personajes nuevas, video de referencia del estilo y guion de "El salto" (`guiones/el-salto.md`) |
 | 14/12 | "El salto", parte 1 (Dos ofertas) terminada: voz de Pablo, 12 escenas, público, tiro animado, tarjetas de los scouts, cocina |
+| 17/12 | Foto de perfil del canal (`referencias/canal/foto_perfil.png`, `video/personajes/perfil.html`), título "Tú Decides" y descripciones sugeridas |
+| 18/12 | "El salto", parte 2 (El video) terminada: ganó 🏀 Leo. Cuarto de Leo y fachada de su casa en `salto.js`, correo en el celular, reto de Mauti |
