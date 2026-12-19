@@ -210,3 +210,9 @@ Producida con la voz de Pablo (`qKiF0EEU7wtRm1G2mLMh`). Cambios frente a la tabl
 ### Cómo quedó (18/12)
 
 Sin gancho: abre con la tarjeta "USTEDES ELIGIERON 🏀 A LEO". La parte se hizo en la noche de la final (no en el cuarto al otro día): le tocas la ventana a Leo, él grita y brinca en la cama, se queda callado y confiesa ("Fui yo"). Lo nuevo frente al diseño: Valmar le contestó a Leo hace dos semanas ("Queremos verlo en persona. ¿Cuándo es la final?"), así que la visita de Ferrer fue por los dos: venía por Mauti y el correo de Leo le dijo dónde verte a ti. Al día siguiente Mauti te espera solo en la cancha y te reta a 11. Leo graba desde afuera de la malla. Decisión: 🔥 Sí / 🧊 No, no tengo nada que probar. Texto en `video/audio/salto2/texto_voz.txt`, código en `video/salto2/`.
+
+## Parte 3 · Uno contra uno (ganó 🔥)
+
+### Cómo quedó (19/12)
+
+Abre con la tarjeta "USTEDES ELIGIERON 🔥 SÍ, ACEPTAS". Partido a 11 con marcador en pantalla: Mauti se va 8-3, Leo deja de grabar y nadie habla; ves la cancha "como te enseñó tu abuelo" (recuerdo en sepia) y remontas 8-6, 9-9, 10-10. Bola de juego: amago, Mauti brinca, entras por abajo, 11-10. Caes sobre su pie y truena tu tobillo. Mauti se va y voltea una vez. Roberto te carga a la banca y, al vendarte, se le sube el pantalón: la cicatriz. Se baja el pantalón. Decisión: 🩹 Sí / 🤐 Mejor no. Texto en `video/audio/salto3/texto_voz.txt`, código en `video/salto3/`.

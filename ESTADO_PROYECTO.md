@@ -1,15 +1,16 @@
 # Estado del proyecto
 
-Última actualización: 18 de diciembre de 2026 ("El salto", parte 2).
+Última actualización: 19 de diciembre de 2026 ("El salto", parte 3).
 
 ## Historia actual: "El salto"
 
-Diseñada en `guiones/el-salto.md` (3 temporadas: 8, 10 y 8 partes). Partes 1 y 2 producidas. Estilo cálido listo en `video/lib/calido.js` y `video/lib/salto.js`, con hoja de personajes en `referencias/personajes/hoja_el_salto.png`.
+Diseñada en `guiones/el-salto.md` (3 temporadas: 8, 10 y 8 partes). Partes 1 a 3 producidas. Estilo cálido listo en `video/lib/calido.js` y `video/lib/salto.js`, con hoja de personajes en `referencias/personajes/hoja_el_salto.png`.
 
 | Parte | Título | Duración | Escenas | Video | Créditos ElevenLabs |
 |---|---|---|---|---|---|
 | 1 | Dos ofertas (decisión: 🏀 Leo / 🧢 Roberto) | 74.8 s | 12 | `episodios/el-salto-parte-01-dos-ofertas/el_salto_parte1.mp4` | ~1,000 (más ~450 de las pruebas de voz) |
 | 2 | El video (ganó 🏀; decisión: 🔥 Sí / 🧊 No) | 65.7 s | 13 | `episodios/el-salto-parte-02-el-video/el_salto_parte2.mp4` | ~880 |
+| 3 | Uno contra uno (ganó 🔥; decisión: 🩹 Sí / 🤐 Mejor no) | 67.0 s | 13 | `episodios/el-salto-parte-03-uno-contra-uno/el_salto_parte3.mp4` | ~880 |
 
 Decidido el 14/12: título "El salto", voz Pablo (`qKiF0EEU7wtRm1G2mLMh`), la parte 1 con gancho. ElevenLabs conectado por API (secreto de red del entorno).
 
@@ -142,7 +143,7 @@ Cada carpeta tiene `FICHA.md` con el código, la voz, los recursos y los comando
 
 ## Próximos pasos
 
-**"El salto"**: que el usuario revise y publique la parte 2; leer el voto (🔥 Sí / 🧊 No) y hacer la parte 3 ("Uno contra uno", ver la tabla de votos en `guiones/el-salto.md`).
+**"El salto"**: que el usuario revise y publique la parte 3; leer el voto (🩹 Sí / 🤐 Mejor no) y hacer la parte 4 ("La verdad de Roberto" y la gran decisión 🇺🇸 Texas / 🇪🇸 España, ver `guiones/el-salto.md`).
 
 **"La alerta"** (terminada):
 
@@ -188,3 +189,4 @@ Cada carpeta tiene `FICHA.md` con el código, la voz, los recursos y los comando
 | 14/12 | "El salto", parte 1 (Dos ofertas) terminada: voz de Pablo, 12 escenas, público, tiro animado, tarjetas de los scouts, cocina |
 | 17/12 | Foto de perfil del canal (`referencias/canal/foto_perfil.png`, `video/personajes/perfil.html`), título "Tú Decides" y descripciones sugeridas |
 | 18/12 | "El salto", parte 2 (El video) terminada: ganó 🏀 Leo. Cuarto de Leo y fachada de su casa en `salto.js`, correo en el celular, reto de Mauti |
+| 19/12 | "El salto", parte 3 (Uno contra uno) terminada: ganó 🔥. Partido 11-10 con marcador, recuerdo del abuelo en sepia, el tobillo y la cicatriz de Roberto |

@@ -42,3 +42,4 @@ Diseño completo en `guiones/el-salto.md`. Cada parte termina con una decisión 
 |---|---|---|---|---|---|
 | 1 | Dos ofertas | 74.8 s | 12 | El tiro congelado, las dos tarjetas encima y "◀◀ 8 SEGUNDOS ANTES". Termina con decisión: 🏀 Leo o 🧢 Roberto | `el-salto-parte-01-dos-ofertas/` |
 | 2 | El video | 65.7 s | 13 | Ganó 🏀 Leo: confiesa que él mandó tus videos a Valmar. Mauti te reta a un uno contra uno. Termina con decisión: 🔥 Sí / 🧊 No | `el-salto-parte-02-el-video/` |
+| 3 | Uno contra uno | 67.0 s | 13 | Ganó 🔥: le ganas 11-10 a Mauti, pero te truena el tobillo; Roberto te venda y ves la cicatriz de su rodilla. Decisión: 🩹 Sí / 🤐 Mejor no | `el-salto-parte-03-uno-contra-uno/` |
